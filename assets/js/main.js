@@ -114,13 +114,14 @@
   }
 
   /* ---------- 5. Lueur qui suit la souris ---------- */
-  document.querySelectorAll('.spot').forEach((el) => {
+  function addSpot(el) {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty('--mx', `${e.clientX - r.left}px`);
       el.style.setProperty('--my', `${e.clientY - r.top}px`);
     });
-  });
+  }
+  document.querySelectorAll('.spot').forEach(addSpot);
 
   /* ---------- 6. Fond chandeliers animé (canvas) ---------- */
   document.querySelectorAll('[data-candles]').forEach((canvas) => candles(canvas));
@@ -286,6 +287,42 @@
     ScrollTrigger.create({
       trigger: '.ticker',
       onUpdate: (self) => gsap.to(ticker, { timeScale: self.direction === 1 ? 1 : -1, duration: 0.4, overwrite: true }),
+    });
+
+    // --- Témoignages : défilement horizontal infini (2 rangées en sens inverse)
+    document.querySelectorAll('.marquee__row').forEach((row) => {
+      const track = row.querySelector('.marquee__track');
+      // on duplique les cartes pour que la boucle soit continue
+      [...track.children].forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        addSpot(clone);
+        track.appendChild(clone);
+      });
+      row.classList.add('is-animated');
+
+      const toLeft = row.dataset.direction !== 'right';
+      const loop = gsap.fromTo(track,
+        { xPercent: toLeft ? 0 : -50 },
+        { xPercent: toLeft ? -50 : 0, duration: 55, ease: 'none', repeat: -1 });
+
+      // ralentit jusqu'à l'arrêt au survol pour laisser lire
+      row.addEventListener('pointerenter', () => gsap.to(loop, { timeScale: 0, duration: 0.8, ease: 'power2.out' }));
+      row.addEventListener('pointerleave', () => gsap.to(loop, { timeScale: 1, duration: 0.8, ease: 'power2.in' }));
+
+      // accélère brièvement selon la vitesse de scroll, puis revient à la normale
+      ScrollTrigger.create({
+        trigger: row,
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: (self) => (self.isActive ? loop.play() : loop.pause()),
+        onUpdate: (self) => {
+          if (row.matches(':hover')) return;
+          const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 4);
+          gsap.to(loop, { timeScale: boost, duration: 0.2, overwrite: true });
+          gsap.to(loop, { timeScale: 1, duration: 1.2, delay: 0.2, ease: 'power2.out' });
+        },
+      });
     });
 
     // --- Cartes (services, piliers) : apparition en cascade

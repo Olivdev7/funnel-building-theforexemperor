@@ -497,6 +497,31 @@ button { font: inherit; color: inherit; }
 .stars .ico { width: 16px; height: 16px; }
 .stars svg path { fill: currentColor; }
 
+/* Défilement horizontal des témoignages */
+.marquee {
+  display: grid;
+  gap: 24px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+.marquee__row {
+  overflow-x: auto;              /* sans animation : défilement manuel */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: 6px;
+}
+.marquee__row::-webkit-scrollbar { display: none; }
+.marquee__row.is-animated { overflow: hidden; scroll-snap-type: none; }
+.marquee__track { display: flex; width: max-content; padding-left: 24px; will-change: transform; }
+.marquee__row.is-animated .marquee__track { padding-left: 0; }
+.marquee .quote {
+  width: 440px;
+  flex-shrink: 0;
+  margin-right: 24px;            /* marge (et non gap) pour une boucle sans à-coup */
+  scroll-snap-align: center;
+}
+.marquee .quote p { min-height: 4.8em; }
+
 /* ---------- Tarifs + FAQ ---------- */
 .pricing { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
 .pricing__grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1.35fr; gap: 26px; align-items: center; }
@@ -670,6 +695,8 @@ button { font: inherit; color: inherit; }
   .pricing__grid { grid-template-columns: 1fr; }
   .plan--featured { margin-top: 10px; }
   .quote { flex-direction: column; gap: 16px; padding: 24px; }
+  .marquee .quote { width: 290px; margin-right: 16px; }
+  .marquee { gap: 16px; }
   .quote__avatar { width: 60px; height: 60px; font-size: 1.1rem; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .footer__grid > div:first-child { grid-column: 1 / -1; }
