@@ -1,0 +1,20 @@
+{
+  "name": "funnel-building-theforexemperor",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "vendor": "node scripts/vendor.js",
+    "dev": "node scripts/serve.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "aos": "^2.3.4",
+    "gsap": "^3.15.1",
+    "hover.css": "^2.3.2"
+  },
+  "private": true
+}

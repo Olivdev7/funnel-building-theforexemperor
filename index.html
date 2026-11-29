@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forex Emperor | Stratégie et discipline du trading</title>
+  <meta name="description" content="Forex Emperor vous accompagne dans votre parcours de trader : formations, analyses de marché, coaching personnalisé et communauté de traders." />
+  <meta name="theme-color" content="#07070a" />
+  <meta property="og:title" content="Forex Emperor | Ne tradez plus au hasard" />
+  <meta property="og:description" content="Formations, analyses de marché et accompagnement personnalisé pour trader avec une stratégie." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/portrait-suit.jpg" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/vendor/aos.css" />
+  <link rel="stylesheet" href="assets/vendor/hover-min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    /* Appliqué avant l'affichage pour éviter un flash de mauvais thème.
+       Thème sombre par défaut ; le choix du visiteur est mémorisé. */
+    (function () {
+      var root = document.documentElement, t = null;
+      root.classList.add('js');
+      try { t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('fe-theme'); } catch (e) {}
+      root.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#accueil" class="logo" aria-label="Forex Emperor, accueil">
+        <i class="logo__icon" data-icon="crown"></i>
+        <span class="logo__text">FOREX<br />EMPEROR</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#accueil" class="nav__link is-active hvr-underline-from-center">Accueil</a>
+        <a href="#services" class="nav__link hvr-underline-from-center">Services</a>
+        <a href="#apropos" class="nav__link hvr-underline-from-center">À propos</a>
+        <a href="#temoignages" class="nav__link hvr-underline-from-center">Témoignages</a>
+        <a href="#tarifs" class="nav__link hvr-underline-from-center">Tarifs</a>
+        <a href="#faq" class="nav__link hvr-underline-from-center">FAQ</a>
+        <a href="#" data-whatsapp class="btn btn--gold btn--sm nav__cta hvr-icon-pulse-grow">
+          <i class="ico hvr-icon" data-icon="whatsapp"></i> Contactez-nous
+        </a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Passer en mode clair">
+          <i class="ico theme-toggle__sun" data-icon="sun"></i>
+          <i class="ico theme-toggle__moon" data-icon="moon"></i>
+        </button>
+
+        <a href="#" data-whatsapp class="btn btn--gold btn--sm header__cta hvr-icon-pulse-grow">
+          <i class="ico hvr-icon" data-icon="whatsapp"></i> Contactez-nous
+        </a>
+
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+          <i class="ico burger__open" data-icon="menu"></i>
+          <i class="ico burger__close" data-icon="cancel"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="accueil">
+      <canvas class="candles" data-candles aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow" data-hero>Bienvenue dans l'univers du trading</p>
+          <h1 class="hero__title" data-hero-title>
+            <span class="hero__line">Ne tradez plus</span>
+            <span class="hero__line">au hasard.</span>
+            <span class="hero__line text-gold">Tradez avec une stratégie.</span>
+          </h1>
+          <p class="hero__lead" data-hero>
+            Forex Emperor vous accompagne dans votre parcours de trader à travers des formations,
+            des analyses de marché et un accompagnement personnalisé.
+          </p>
+          <div class="hero__actions" data-hero>
+            <a href="#" data-whatsapp class="btn btn--gold btn--lg hvr-icon-forward magnetic">
+              <i class="ico" data-icon="whatsapp"></i> Rejoindre sur WhatsApp
+              <i class="ico hvr-icon" data-icon="arrow-right"></i>
+            </a>
+            <a href="#services" class="btn btn--ghost btn--lg hvr-sweep-to-right">Découvrir nos services</a>
+          </div>
+
+          <ul class="stats" data-hero>
+            <li class="stat">
+              <i class="ico stat__icon" data-icon="chart-increase"></i>
+              <div><strong>+<span data-count="5">0</span> ans</strong><span>d'expérience</span></div>
+            </li>
+            <li class="stat">
+              <i class="ico stat__icon" data-icon="user-group"></i>
+              <div><strong>+<span data-count="10000">0</span></strong><span>traders accompagnés</span></div>
+            </li>
+            <li class="stat">
+              <i class="ico stat__icon" data-icon="globe"></i>
+              <div><strong>Marchés</strong><span>mondiaux</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" data-hero-visual>
+          <div class="hero__ring" aria-hidden="true"></div>
+          <img class="hero__photo" src="assets/img/portrait-suit.jpg" alt="Le fondateur de Forex Emperor en costume devant ses écrans de trading" width="225" height="225" />
+          <svg class="hero__arrow" viewBox="0 0 400 300" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldStroke" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#c88a0a" stop-opacity="0" />
+                <stop offset=".35" stop-color="#f5b81c" />
+                <stop offset="1" stop-color="#ffe08a" />
+              </linearGradient>
+            </defs>
+            <path class="arrow-path" d="M10 270 L90 200 L140 225 L220 140 L260 165 L370 40" fill="none" stroke="url(#goldStroke)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="arrow-head" d="M330 38 L378 32 L372 80" fill="none" stroke="#ffe08a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="float-badge float-badge--a">
+            <i class="ico" data-icon="analytics"></i><span>Analyse technique</span>
+          </div>
+          <div class="float-badge float-badge--b">
+            <i class="ico" data-icon="security-check"></i><span>Gestion du risque</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#ticker" class="scroll-hint" aria-label="Défiler vers le bas"><i class="ico" data-icon="arrow-down"></i></a>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" id="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>XAU/USD</span><span>US30</span><span>NAS100</span><span>AUD/USD</span><span>USD/CAD</span><span>EUR/GBP</span><span>BTC/USD</span>
+      </div>
+    </div>
+
+    <!-- ============ À PROPOS ============ -->
+    <section class="about section" id="apropos">
+      <div class="container about__grid">
+        <div class="about__media" data-aos="fade-right">
+          <div class="about__frame">
+            <img src="assets/img/portrait-casual.jpg" alt="Portrait du fondateur de Forex Emperor" width="415" height="739" loading="lazy" />
+          </div>
+          <div class="about__tag"><i class="ico" data-icon="crown"></i> Fondateur</div>
+        </div>
+
+        <div class="about__content">
+          <p class="eyebrow" data-aos="fade-up">À propos de Forex Emperor</p>
+          <h2 class="h2" data-aos="fade-up" data-aos-delay="80">Derrière chaque stratégie,<br />une <span class="text-gold">vision.</span></h2>
+          <p class="muted" data-aos="fade-up" data-aos-delay="160">
+            <strong>Forex Emperor</strong> est une marque dédiée à l'univers du trading et des marchés financiers.
+            Sa mission est de rendre le trading <strong>plus accessible</strong> grâce à une approche pédagogique
+            et orientée vers <strong>la discipline</strong>.
+          </p>
+          <a href="#services" class="btn btn--gold hvr-icon-forward" data-aos="fade-up" data-aos-delay="240">
+            En savoir plus <i class="ico hvr-icon" data-icon="arrow-right"></i>
+          </a>
+        </div>
+
+        <ul class="about__features">
+          <li class="feature hvr-icon-grow-rotate" data-aos="fade-left" data-aos-delay="0">
+            <i class="ico feature__icon hvr-icon" data-icon="award"></i><span>Une expertise reconnue</span>
+          </li>
+          <li class="feature hvr-icon-grow-rotate" data-aos="fade-left" data-aos-delay="120">
+            <i class="ico feature__icon hvr-icon" data-icon="book-open"></i><span>Une approche pédagogique</span>
+          </li>
+          <li class="feature hvr-icon-grow-rotate" data-aos="fade-left" data-aos-delay="240">
+            <i class="ico feature__icon hvr-icon" data-icon="shield-user"></i><span>Un accompagnement humain</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services section" id="services">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="h2 h2--lined" data-aos="zoom-in">Les outils pour faire évoluer votre trading.</h2>
+          <p class="muted" data-aos="fade-up" data-aos-delay="100">Découvrez nos solutions pour développer vos connaissances et améliorer votre approche des marchés.</p>
+        </header>
+
+        <div class="cards" data-batch>
+          <article class="card spot hvr-float">
+            <div class="card__visual">
+              <svg class="spark" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L25 55 L45 62 L70 40 L95 48 L120 25 L145 32 L170 12 L200 6" /></svg>
+              <i class="ico card__icon" data-icon="mortarboard"></i>
+            </div>
+            <div class="card__body">
+              <h3><span class="num">01</span> Formation Trading</h3>
+              <p>Apprenez les fondamentaux du Forex, l'analyse technique et la gestion des risques.</p>
+            </div>
+          </article>
+
+          <article class="card spot hvr-float">
+            <div class="card__visual">
+              <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <i class="ico card__icon" data-icon="chart-line"></i>
+            </div>
+            <div class="card__body">
+              <h3><span class="num">02</span> Analyses de marché</h3>
+              <p>Accédez à des analyses techniques et des scénarios de marché fiables.</p>
+            </div>
+          </article>
+
+          <article class="card spot hvr-float">
+            <div class="card__visual">
+              <svg class="spark" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C30 20 50 70 80 45 S130 10 160 35 S190 30 200 20" /></svg>
+              <i class="ico card__icon" data-icon="mentor"></i>
+            </div>
+            <div class="card__body">
+              <h3><span class="num">03</span> Coaching personnalisé</h3>
+              <p>Bénéficiez d'un accompagnement adapté à votre niveau et vos objectifs.</p>
+            </div>
+          </article>
+
+          <article class="card spot hvr-float">
+            <div class="card__visual">
+              <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+              <i class="ico card__icon" data-icon="user-multiple"></i>
+            </div>
+            <div class="card__body">
+              <h3><span class="num">04</span> Communauté de traders</h3>
+              <p>Échangez avec d'autres passionnés et progressez ensemble.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ POURQUOI ============ -->
+    <section class="why section" id="pourquoi">
+      <div class="why__chess" aria-hidden="true"><i class="ico" data-icon="chess"></i></div>
+      <div class="container why__grid">
+        <div class="why__intro">
+          <h2 class="h2" data-aos="fade-right"><span class="text-gold">Pourquoi choisir</span><br />Forex Emperor ?</h2>
+          <p class="muted" data-aos="fade-right" data-aos-delay="100">Une approche basée sur les connaissances, la méthode et la discipline.</p>
+          <a href="#tarifs" class="btn btn--gold hvr-icon-forward" data-aos="fade-right" data-aos-delay="200">
+            Découvrir la méthode <i class="ico hvr-icon" data-icon="arrow-right"></i>
+          </a>
+        </div>
+        <ul class="pillars" data-batch>
+          <li class="pillar hvr-icon-bob"><i class="ico pillar__icon hvr-icon" data-icon="target"></i><span>Une approche structurée</span></li>
+          <li class="pillar hvr-icon-bob"><i class="ico pillar__icon hvr-icon" data-icon="mortarboard"></i><span>Une pédagogie accessible</span></li>
+          <li class="pillar hvr-icon-bob"><i class="ico pillar__icon hvr-icon" data-icon="security-check"></i><span>La gestion du risque</span></li>
+          <li class="pillar hvr-icon-bob"><i class="ico pillar__icon hvr-icon" data-icon="agreement"></i><span>Un accompagnement personnalisé</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ TÉMOIGNAGES ============ -->
+    <section class="testimonials section" id="temoignages">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="h2" data-aos="fade-up">Leur expérience avec <span class="text-gold">Forex Emperor.</span></h2>
+          <p class="muted" data-aos="fade-up" data-aos-delay="100">Des traders qui progressent, une communauté qui grandit.</p>
+        </header>
+
+        <div class="quotes">
+          <figure class="quote spot" data-aos="fade-up">
+            <div class="quote__avatar">FT</div>
+            <blockquote>
+              <i class="ico quote__mark" data-icon="quote"></i>
+              <p>Avant, je prenais mes décisions sans méthode. La formation m'a permis de mieux comprendre l'analyse technique.</p>
+              <figcaption>
+                <span>Client · Formation Trading</span>
+                <span class="stars" aria-label="5 étoiles sur 5">
+                  <i class="ico" data-icon="star"></i><i class="ico" data-icon="star"></i><i class="ico" data-icon="star"></i><i class="ico" data-icon="star"></i><i class="ico" data-icon="star"></i>
+                </span>
+              </figcaption>
+            </blockquote>
+          </figure>
+
+          <figure class="quote spot" data-aos="fade-up" data-aos-delay="150">
+            <div class="quote__avatar">CP</div>
+            <blockquote>
+              <i class="ico quote__mark" data-icon="quote"></i>
+              <p>Ce qui m'a le plus aidé, c'est d'apprendre à être patient et à respecter un plan de trading.</p>
+              <figcaption>
+                <span>Client · Coaching</span>
+                <span class="stars" aria-label="5 étoiles sur 5">
+                  <i class="ico" data-icon="star"></i><i class="ico" data-icon="star"></i><i class="ico" data-icon="star"></i><i class="ico" data-icon="star"></i><i class="ico" data-icon="star"></i>
+                </span>
+              </figcaption>
+            </blockquote>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TARIFS + FAQ ============ -->
+    <section class="pricing section" id="tarifs">
+      <div class="container pricing__grid">
+        <div class="pricing__intro">
+          <h2 class="h2" data-aos="fade-right"><span class="text-gold">Choisissez</span><br />votre prochaine étape.</h2>
+          <p class="muted" data-aos="fade-right" data-aos-delay="100">Investissez dans votre formation, pas dans des erreurs coûteuses.</p>
+          <div class="growth" aria-hidden="true">
+            <i style="--h:28%"></i><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:100%"></i>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="growth__line" d="M4 82 L26 68 L46 54 L66 34 L92 6" /></svg>
+          </div>
+        </div>
+
+        <article class="plan spot" data-aos="fade-up">
+          <h3 class="plan__name">Formation Forex</h3>
+          <p class="plan__price"><span data-price="49">49</span> €</p>
+          <ul class="plan__list">
+            <li><i class="ico" data-icon="tick"></i> Fondamentaux du Forex</li>
+            <li><i class="ico" data-icon="tick"></i> Analyse technique</li>
+            <li><i class="ico" data-icon="tick"></i> Gestion des risques</li>
+            <li><i class="ico" data-icon="tick"></i> Accès à vie</li>
+          </ul>
+          <a href="#" data-whatsapp="Bonjour Forex Emperor, je souhaite m'inscrire à la Formation Forex (49 €)." class="btn btn--gold btn--block hvr-icon-forward">
+            Commencer maintenant <i class="ico hvr-icon" data-icon="arrow-right"></i>
+          </a>
+        </article>
+
+        <article class="plan plan--featured spot" data-aos="fade-up" data-aos-delay="150">
+          <span class="plan__badge">Offre recommandée</span>
+          <h3 class="plan__name">Coaching Premium</h3>
+          <p class="plan__price"><span data-price="99">99</span> € <small>/ mois</small></p>
+          <ul class="plan__list">
+            <li><i class="ico" data-icon="tick"></i> Suivi personnalisé</li>
+            <li><i class="ico" data-icon="tick"></i> Sessions individuelles</li>
+            <li><i class="ico" data-icon="tick"></i> Analyses exclusives</li>
+            <li><i class="ico" data-icon="tick"></i> Accès à la communauté</li>
+          </ul>
+          <a href="#" data-whatsapp="Bonjour Forex Emperor, je souhaite réserver une session de Coaching Premium." class="btn btn--gold btn--block hvr-icon-forward">
+            Réserver une session <i class="ico hvr-icon" data-icon="arrow-right"></i>
+          </a>
+        </article>
+
+        <div class="faq" id="faq">
+          <h2 class="h3" data-aos="fade-up"><span class="text-gold">Vous avez des questions ?</span></h2>
+          <p class="muted small" data-aos="fade-up">Trouvez ici les réponses aux questions les plus fréquentes.</p>
+          <div class="faq__list" data-aos="fade-up" data-aos-delay="100">
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Faut-il avoir de l'expérience pour commencer ? <i class="ico" data-icon="add"></i></button>
+              <div class="faq__a"><p>Non. La formation part des bases : fonctionnement du marché, vocabulaire, lecture des graphiques. Vous progressez ensuite étape par étape vers l'analyse technique et la gestion du risque.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Combien de temps pour apprendre le Forex ? <i class="ico" data-icon="add"></i></button>
+              <div class="faq__a"><p>Cela dépend de votre rythme et de votre régularité. Les fondamentaux s'acquièrent en quelques semaines, mais devenir constant demande de la pratique et de la discipline sur la durée.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" aria-expanded="false">Le trading garantit-il des revenus ? <i class="ico" data-icon="add"></i></button>
+              <div class="faq__a"><p>Non. Le trading comporte des risques de perte en capital et aucun résultat n'est garanti. Notre rôle est de vous donner une méthode, des outils et une discipline pour prendre de meilleures décisions.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="cta" id="contact">
+      <canvas class="candles" data-candles aria-hidden="true"></canvas>
+      <img class="cta__photo" src="assets/img/portrait-desk.jpg" alt="" width="415" height="739" loading="lazy" />
+      <div class="container cta__inner">
+        <p class="eyebrow" data-aos="fade-up">Votre progression commence ici</p>
+        <h2 class="h2" data-aos="fade-up" data-aos-delay="80">Le prochain mouvement commence par <span class="text-gold">une décision.</span></h2>
+        <p class="muted" data-aos="fade-up" data-aos-delay="160">Développez vos connaissances, structurez votre approche et rejoignez Forex Emperor.</p>
+        <div data-aos="zoom-in" data-aos-delay="240">
+          <a href="#" data-whatsapp class="btn btn--gold btn--lg hvr-icon-forward magnetic pulse">
+            <i class="ico" data-icon="whatsapp"></i> Rejoindre Forex Emperor <i class="ico hvr-icon" data-icon="arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#accueil" class="logo"><i class="logo__icon" data-icon="crown"></i><span class="logo__text">FOREX<br />EMPEROR</span></a>
+        <p class="muted small">Apprendre. Analyser. Progresser.</p>
+      </div>
+      <div>
+        <h4>Liens utiles</h4>
+        <ul class="footer__links">
+          <li><a href="#accueil" class="hvr-forward">Accueil</a></li>
+          <li><a href="#services" class="hvr-forward">Services</a></li>
+          <li><a href="#apropos" class="hvr-forward">À propos</a></li>
+          <li><a href="#faq" class="hvr-forward">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer__links">
+          <li><a href="#" data-whatsapp class="footer__contact"><i class="ico" data-icon="whatsapp"></i> <span data-phone>+237 6 12 34 56 78</span></a></li>
+          <li><a href="mailto:contact@forexemperor.com" class="footer__contact"><i class="ico" data-icon="mail"></i> contact@forexemperor.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Suivez-nous</h4>
+        <div class="socials">
+          <a href="#" aria-label="YouTube" class="hvr-grow-rotate"><i class="ico" data-icon="youtube"></i></a>
+          <a href="#" aria-label="Facebook" class="hvr-grow-rotate"><i class="ico" data-icon="facebook"></i></a>
+          <a href="#" aria-label="X" class="hvr-grow-rotate"><i class="ico" data-icon="x"></i></a>
+          <a href="#" aria-label="Telegram" class="hvr-grow-rotate"><i class="ico" data-icon="telegram"></i></a>
+        </div>
+      </div>
+      <div class="footer__risk">
+        <i class="ico" data-icon="alert"></i>
+        <p>Le trading comporte des risques de perte en capital. Cette plateforme est à but éducatif et ne garantit aucun rendement.</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      © <span data-year>2026</span> Forex Emperor. Tous droits réservés. · <a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a>
+    </div>
+  </footer>
+
+  <a href="#" data-whatsapp class="wa-float hvr-pulse-grow" aria-label="Nous écrire sur WhatsApp"><i class="ico" data-icon="whatsapp"></i></a>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/vendor/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
